@@ -1,0 +1,293 @@
+/* ------------------------------------------------------------------
+   Gaya PDF panduan pengguna MASEH.
+   Hanya disuntikkan oleh pdf/export.py saat mencetak PDF, jadi tidak
+   memengaruhi tampilan situs atau hasil cetak halaman biasa dari browser.
+   Teks footer kiri (judul) ditambahkan oleh export.py dari extra.pdf.title.
+   ------------------------------------------------------------------ */
+
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm;
+
+  @bottom-left {
+    font: 500 8pt "Plus Jakarta Sans", sans-serif;
+    color: #8a8a8a;
+  }
+  @bottom-right {
+    content: "Halaman " counter(page) " dari " counter(pages);
+    font: 500 8pt "Plus Jakarta Sans", sans-serif;
+    color: #8a8a8a;
+  }
+}
+
+/* Sampul tanpa footer. Margin kiri-kanan harus sama dengan halaman lain:
+   Chrome menata seluruh dokumen dengan lebar isi halaman pertama, jadi jika
+   sampul lebih lebar, isi halaman berikutnya terpotong di tepi kanan. */
+@page :first {
+  margin: 0 17mm;
+  @bottom-right { content: none; }
+}
+
+html {
+  font-size: 110%;
+}
+
+/* Gaya cetak Material mengecilkan teks ke 0,68rem; ini sekitar 10pt */
+.md-typeset {
+  font-size: 0.78rem;
+}
+
+/* Jangan ada elemen yang lebih lebar dari kertas. Jika ada, Chrome
+   mengecilkan seluruh isi halaman agar muat. */
+.md-typeset .md-typeset__scrollwrap {
+  margin-left: 0;
+  margin-right: 0;
+  overflow: visible;
+}
+
+.md-typeset .md-typeset__table {
+  padding: 0;
+}
+
+/* ---------- Bagian situs yang tidak perlu ada di PDF ---------- */
+.md-header,
+.md-tabs,
+.md-sidebar,
+.md-footer,
+.md-top,
+.md-dialog,
+.md-search,
+.md-content__button,
+.md-typeset .headerlink,
+.md-typeset .pdf-download {
+  display: none !important;
+}
+
+.md-container,
+.md-main,
+.md-main__inner,
+.md-content,
+.md-content__inner {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+/* ---------- Sampul ---------- */
+#print-site-cover-page {
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 24mm 0 14mm;
+  overflow: hidden;
+  break-after: page;
+}
+
+.md-typeset .cover {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-typeset .cover__logo {
+  height: 11mm;
+  width: auto;
+  align-self: flex-start;
+}
+
+.md-typeset .cover__text {
+  margin-top: 22mm;
+}
+
+.md-typeset .cover__title {
+  margin: 0;
+  font-size: 30pt;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #1b1c18;
+}
+
+.md-typeset .cover__lead {
+  margin: 5mm 0 0;
+  max-width: 120mm;
+  font-size: 13pt;
+  line-height: 1.45;
+  color: #555;
+}
+
+.md-typeset .cover__meta {
+  display: flex;
+  gap: 12mm;
+  margin: 11mm 0 0;
+  padding-top: 5mm;
+  border-top: 2px solid #ff6418;
+}
+
+.md-typeset .cover__meta dt {
+  margin: 0;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d94e0b;
+}
+
+.md-typeset .cover__meta dd {
+  margin: 1mm 0 0;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #1b1c18;
+}
+
+.md-typeset .cover__visual {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 7mm;
+  padding: 12mm 0 10mm;
+  border-radius: 7mm;
+  background: linear-gradient(160deg, #fff4ec, #ffe3d1);
+}
+
+.md-typeset .cover__visual img {
+  width: 46mm;
+  border: 2mm solid #1b1c18;
+  border-radius: 6.5mm;
+  background: #1b1c18;
+}
+
+.md-typeset .cover__visual img:nth-child(2) {
+  width: 52mm;
+  margin-bottom: 8mm;
+}
+
+.md-typeset .cover__foot {
+  margin: 9mm 0 0;
+  font-size: 8pt;
+  color: #8a8a8a;
+  text-align: center;
+}
+
+/* ---------- Daftar isi ---------- */
+#print-page-toc {
+  display: block;
+}
+
+#print-page-toc .print-page-toc-title {
+  margin: 0 0 6mm;
+}
+
+#print-page-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#print-page-toc li {
+  margin: 0;
+}
+
+#print-page-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin: 0;
+  padding: 2.6mm 0;
+  border-bottom: 1px dotted #d6d6d6;
+  font-size: 11pt;
+  color: #1b1c18;
+}
+
+#print-page-toc .toc-page {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: #8a8a8a;
+}
+
+/* ---------- Bab ---------- */
+#print-site-page > section.print-page {
+  display: flow-root; /* gambar mengambang tidak meluber ke bab berikutnya */
+  break-before: page;
+}
+
+#print-site-page section.print-page > h1 {
+  margin: 0 0 1.2em;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid #ff6418;
+  font-size: 2em;
+  font-weight: 700;
+  color: #1b1c18;
+}
+
+#print-site-page section.print-page > h1::before {
+  margin-right: 0.35em;
+  color: #ff6418;
+}
+
+#print-site-page h2::before,
+#print-site-page h3::before {
+  color: #d94e0b;
+}
+
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  break-after: avoid;
+}
+
+/* Tautan tetap bisa diklik, tapi tidak perlu mencolok di kertas */
+.md-typeset a {
+  color: #c2410c;
+  text-decoration: none;
+}
+
+/* ---------- Isi ---------- */
+.md-typeset img.shot {
+  width: 165px;
+  margin-bottom: 1rem;
+  box-shadow: none;
+  break-inside: avoid;
+}
+
+/* Mulai Cepat punya lima screenshot tetapi teksnya pendek, sehingga gambar terakhir
+   terdorong ke halaman sendiri. Gambar yang sama muncul lagi di bab masing-masing. */
+#panduan-mulai-cepat img.shot {
+  width: 135px;
+}
+
+/* Istilah di Glosarium */
+.md-typeset dl > dt {
+  font-weight: 700;
+}
+
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset pre,
+.md-typeset figure,
+.md-typeset tr,
+.md-typeset dt {
+  break-inside: avoid;
+}
+
+.md-typeset details > summary::after {
+  display: none; /* tanda buka/tutup tidak berguna di kertas */
+}
+
+/* Lingkaran nomor langkah di Mulai Cepat sudah diwakili penomoran bab (2.1, 2.2, …) */
+.md-typeset .step-no {
+  display: none;
+}
+
+/* Teks yang hanya relevan di situs atau hanya di PDF */
+.md-typeset .web-only {
+  display: none !important;
+}
+
+.md-typeset .pdf-only {
+  display: block !important;
+}

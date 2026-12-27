@@ -1,0 +1,9 @@
+# MkDocs 2.0 tidak kompatibel dengan Material for MkDocs, jadi versinya dikunci di 1.x
+mkdocs>=1.6,<2
+mkdocs-material>=9.7,<10
+
+# Ekspor PDF panduan (pdf/export.py). export.py memakai bagian dalam print-site,
+# jadi versi mayornya dikunci.
+mkdocs-print-site-plugin>=2.9,<3
+playwright>=1.45
+pypdf>=5

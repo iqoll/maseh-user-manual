@@ -1,0 +1,130 @@
+site_name: MASEH
+site_description: Panduan pengguna MASEH, aplikasi rekomendasi makanan sehat berbasis AI.
+site_author: Kelompok MASEH
+# Alamat situs di GitHub Pages. Ganti jika nama repo berbeda.
+site_url: https://iqoll.github.io/maseh-user-manual/
+copyright: MASEH &copy; 2026 · Tugas Besar Implementasi dan Pengujian Perangkat Lunak
+repo_url: https://github.com/iqoll/IMPAL-healthy-meal-recommender
+repo_name: Kode sumber
+edit_uri: ""
+
+# Tautan rusak (termasuk #anchor) dilaporkan sebagai peringatan; `mkdocs build --strict` menggagalkannya
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  language: id
+  logo: assets/images/maseh-logo.png
+  favicon: assets/images/favicon.svg
+  font:
+    text: Plus Jakarta Sans
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Ganti ke mode gelap
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Ganti ke mode terang
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - navigation.instant
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.tooltips
+
+plugins:
+  - search:
+      lang: en
+  # Menggabungkan halaman Panduan jadi satu halaman cetak (cetak-panduan/), bahan PDF.
+  # Harus jadi plugin terakhir. Isinya dibatasi ke Panduan oleh pdf/export.py.
+  - print-site:
+      print_page_title: Panduan Pengguna MASEH
+      print_page_basename: cetak-panduan
+      add_cover_page: true
+      cover_page_template: pdf/cover.tpl
+      add_table_of_contents: true
+      toc_title: Daftar Isi
+      toc_depth: 2
+      enumerate_headings: true
+      enumerate_figures: false
+      add_print_site_banner: false
+      # Gaya cetak bawaan plugin berlaku global; gaya PDF ada di pdf/pdf.css
+      include_css: false
+
+# Membuat PDF panduan setiap `mkdocs build`. Lihat penjelasan di pdf/export.py.
+hooks:
+  - pdf/export.py
+
+watch:
+  - pdf
+
+extra:
+  pdf:
+    file: unduh/panduan-pengguna-maseh.pdf
+    section: panduan/
+    title: Panduan Pengguna MASEH
+    subtitle: Aplikasi rekomendasi makanan sehat berbasis AI
+    version: 1.0.0
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: Di halaman ini
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Beranda: index.md
+  - Panduan:
+      - panduan/index.md
+      - Mulai Cepat: panduan/mulai-cepat.md
+      - Akun: panduan/akun.md
+      - Navigasi Aplikasi: panduan/navigasi.md
+      - Home: panduan/home.md
+      - Target Kalori & Nutrisi: panduan/target-nutrisi.md
+      - Meals: panduan/meals.md
+      - Chat AI: panduan/chat-ai.md
+      - Calendar: panduan/calendar.md
+      - Health: panduan/health.md
+      - Ingredients: panduan/ingredients.md
+      - Profil: panduan/profil.md
+      - Glosarium: panduan/glosarium.md
+      - FAQ: panduan/faq.md
+  - Rilis:
+      - rilis/index.md
+      - Versi 1.0.0: rilis/versi-1-0-0.md
+  - Privasi: privasi.md
+  - Kontak: kontak.md
